@@ -456,7 +456,7 @@
   const LINE_PHRASES = [
     { text: "Diu faus!", speak: "Diu fauus!" },
     { text: "Fòl!", speak: "Foooool!" },
-    { text: "Ne?", speak: "Neeee?" },
+    { text: "Ne?", speak: "Neeeeeee?", pitch: 1.24, rate: 1.08 },
     { text: "Piciu!", speak: "Pìciu!" },
     { text: "Parlu pi nen!", speak: "Parlo pi nèn!" },
     { text: "Boia faus!", speak: "Boia fauus!" },
@@ -591,7 +591,6 @@
       .replace(/è/gi, 'e')
       .replace(/é/gi, 'e')
       .replace(/ì/gi, 'i')
-      .replace(/ò/gi, 'o')
       .replace(/ù/gi, 'u')
       .replace(/ü/gi, 'u')
       .replace(/!/g, '. ')
@@ -619,8 +618,8 @@
           utter.lang = 'it-IT';
           const voice = getItalianVoice();
           if (voice) utter.voice = voice;
-          utter.rate = 1.02;
-          utter.pitch = 1.0;
+          utter.rate = phraseObj.rate || 1.02;
+          utter.pitch = phraseObj.pitch || 1.0;
           utter.volume = 1.0;
 
           activeUtterances.push(utter);
