@@ -453,21 +453,20 @@
   const GRID_SIZE = 8;
   const COLORS = ['c-red', 'c-orange', 'c-yellow', 'c-green', 'c-cyan', 'c-blue', 'c-purple'];
 
-  // Frasi fluide: "text" per il banner a schermo, "speak" ottimizzato per una dizione scorrevole
   const LINE_PHRASES = [
     { text: "Diu faus!", speak: "Diu faus!" },
-    { text: "Fòl!", speak: "Fòl!" },
-    { text: "Parlu pi nen!", speak: "Parlu pi nen!" },
-    { text: "Boia faus!", speak: "Boia faus!" },
-    { text: "Brau merlu!", speak: "Brau merlu!" },
-    { text: "Merlu pic!", speak: "Merlu pic!" },
-    { text: "Te fol o furb?", speak: "Te fol o furb?" },
-    { text: "Brau piciu!", speak: "Brau piciu!" },
-    { text: "Taspusi!", speak: "Taspusi!" },
-    { text: "Il piciu a ciula e la merda a spusa!", speak: "Il piciu a ciula, e la merda a spusa!" }
+    { text: "Fòl!", speak: "Eh, fòl!" },
+    { text: "Parlu pi nen!", speak: "Parlo pi nèn!" },
+    { text: "Boia faus!", speak: "Bòia fàus!" },
+    { text: "Brau merlu!", speak: "Bràu mèrlu!" },
+    { text: "Merlu pic!", speak: "Mèrlu pic!" },
+    { text: "Te fol o furb?", speak: "Te fòl o fùrb?" },
+    { text: "Brau piciu!", speak: "Bràu pìciu!" },
+    { text: "Taspusi!", speak: "Ta spùzi!" },
+    { text: "Il piciu a ciula e la merda a spusa!", speak: "Il pìciu a ciùla, e la mèrda a spùza!" }
   ];
 
-  const GAMEOVER_PHRASE = { text: "Ma cot fas?!", speak: "Ma cot fas?!" };
+  const GAMEOVER_PHRASE = { text: "Ma cot fas?!", speak: "Ma còt fas?!" };
 
   const SHAPES = [
     [[1]],
@@ -585,7 +584,6 @@
   }
 
   function smoothSpeechText(str) {
-    // Normalizza caratteri per una lettura fluida e senza inceppamenti su iOS/Android/Desktop
     return str
       .replace(/à/gi, 'a')
       .replace(/è/gi, 'e')
