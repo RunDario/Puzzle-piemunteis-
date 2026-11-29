@@ -60,7 +60,8 @@
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 6px;
     transition: transform 0.08s;
   }
 
@@ -69,10 +70,23 @@
     box-shadow: 0 1px 0 #1e3a8a;
   }
 
+  .rotate-bar {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 16px;
+    z-index: 10;
+  }
+
   .btn-rotate {
     background: linear-gradient(180deg, #10b981 0%, #047857 100%);
     border-color: #6ee7b7;
     box-shadow: 0 4px 0 #064e3b, 0 6px 12px rgba(0,0,0,0.4);
+    padding: 9px 26px;
+    font-size: 16px;
+    border-radius: 16px;
   }
 
   .btn-rotate:active {
@@ -111,8 +125,8 @@
   /* Board Container */
   .board-wrapper {
     position: relative;
-    width: min(92vw, 400px);
-    height: min(92vw, 400px);
+    width: min(90vw, 385px);
+    height: min(90vw, 385px);
     background: var(--board-bg);
     border: 4px solid #3b82f6;
     border-radius: 16px;
@@ -236,8 +250,8 @@
   .tray {
     width: 100%;
     max-width: 440px;
-    height: 135px;
-    padding: 8px 12px 16px;
+    height: 125px;
+    padding: 4px 12px 14px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -269,8 +283,8 @@
   }
 
   .mini-cell {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     position: relative;
   }
 
@@ -405,11 +419,15 @@
       <span class="trophy">🏆</span>
       <span class="best-val" id="best">0</span>
     </div>
-    <button class="btn-ui btn-rotate" id="btn-rotate" type="button">🔄 Ruota</button>
+    <div style="width: 78px;"></div>
   </div>
 
   <div class="board-wrapper" id="board-wrapper">
     <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="rotate-bar">
+    <button class="btn-ui btn-rotate" id="btn-rotate" type="button">🔄 Gira</button>
   </div>
 
   <div class="tray" id="tray">
@@ -611,7 +629,6 @@
     };
   }
 
-  // Try immediate welcome on load, and guarantee unlock on first touch/click
   window.addEventListener('load', () => {
     setTimeout(() => {
       try {
@@ -752,8 +769,8 @@
       const cols = piece.matrix[0].length;
       const mini = document.createElement('div');
       mini.className = 'mini-grid';
-      mini.style.gridTemplateColumns = `repeat(${cols}, 18px)`;
-      mini.style.gridTemplateRows = `repeat(${rows}, 18px)`;
+      mini.style.gridTemplateColumns = `repeat(${cols}, 17px)`;
+      mini.style.gridTemplateRows = `repeat(${rows}, 17px)`;
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
@@ -863,7 +880,6 @@
     updateScore(placedCells * 10);
     sfxPlace();
 
-    // Check full rows and columns
     const fullRows = [];
     const fullCols = [];
     for (let r = 0; r < GRID_SIZE; r++) {
@@ -881,7 +897,6 @@
     fullRows.forEach(r => { for (let c = 0; c < GRID_SIZE; c++) toClear.add(`${r},${c}`); });
     fullCols.forEach(c => { for (let r = 0; r < GRID_SIZE; r++) toClear.add(`${r},${c}`); });
 
-    // Check if any cleared cell has a bomb -> 3x3 explosion!
     let exploded = false;
     Array.from(toClear).forEach(key => {
       const [r, c] = key.split(',').map(Number);
@@ -898,7 +913,6 @@
       }
     });
 
-    // Tick down remaining bombs on board that are NOT being cleared
     let bombTimedOut = false;
     for (let r = 0; r < GRID_SIZE; r++) {
       for (let c = 0; c < GRID_SIZE; c++) {
@@ -929,7 +943,6 @@
         boardWrapperEl.classList.add('shake');
       }
 
-      // Trigger Piemontese phrase
       let pIdx;
       do {
         pIdx = Math.floor(Math.random() * LINE_PHRASES.length);
