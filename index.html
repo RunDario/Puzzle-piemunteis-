@@ -454,16 +454,17 @@
   const COLORS = ['c-red', 'c-orange', 'c-yellow', 'c-green', 'c-cyan', 'c-blue', 'c-purple'];
 
   const LINE_PHRASES = [
-    { text: "Diu faus!", speak: "Diu faus!" },
-    { text: "Fòl!", speak: "fòl!" },
+    { text: "Diu faus!", speak: "Diu fa us!" },
+    { text: "Fòl!", speak: "Foooool!" },
+    { text: "Piciu!", speak: "Pìciu!" },
     { text: "Parlu pi nen!", speak: "Parlo pi nèn!" },
-    { text: "Boia faus!", speak: "Bòia faus!" },
-    { text: "Brau merlu!", speak: "Bràu mèrlu!" },
+    { text: "Boia faus!", speak: "Boia fa us!" },
+    { text: "Brau merlu!", speak: "Brau mèrlu!" },
     { text: "Merlu pic!", speak: "Mèrlu pic!" },
     { text: "Te fol o furb?", speak: "Te fòl o fùrb?" },
-    { text: "Brau piciu!", speak: "Bràu pìciu!" },
-    { text: "Taspusi!", speak: "Ta spùsi!" },
-    { text: "Il piciu a ciula e la merda a spusa!", speak: "Il pìciu a ciùla, e la mèrda a spùsa!" }
+    { text: "Brau piciu!", speak: "Brau pìciu!" },
+    { text: "Taspusi!", speak: "Ta spùzi!" },
+    { text: "Il piciu a ciula e la merda a spusa!", speak: "Il pìciu a ciùla, e la mèrda a spùza!" }
   ];
 
   const GAMEOVER_PHRASE = { text: "Ma cot fas?!", speak: "Ma còt fas?!" };
@@ -641,7 +642,7 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
     }
-    speakPhrase({ text: "Anduma! Boia faus!", speak: "Anduma! Boia faus!" }, true);
+    speakPhrase({ text: "Anduma! Boia faus!", speak: "Anduma! Boia fa us!" }, true);
   }
 
   if ('speechSynthesis' in window) {
@@ -653,7 +654,7 @@
   window.addEventListener('load', () => {
     setTimeout(() => {
       try {
-        speakPhrase({ text: "Boia faus!", speak: "Boia faus!" }, false);
+        speakPhrase({ text: "Boia faus!", speak: "Boia fa us!" }, false);
       } catch (e) {}
     }, 300);
   });
