@@ -323,7 +323,7 @@
   }
 
   .speech-banner.show {
-    animation: bannerPop 1.85s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    animation: bannerPop 1.95s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
   }
 
   @keyframes bannerPop {
@@ -453,17 +453,21 @@
   const GRID_SIZE = 8;
   const COLORS = ['c-red', 'c-orange', 'c-yellow', 'c-green', 'c-cyan', 'c-blue', 'c-purple'];
 
+  // Frasi fluide: "text" per il banner a schermo, "speak" ottimizzato per una dizione scorrevole
   const LINE_PHRASES = [
-    { text: "Boia faus!", speak: "Boia fàus!" },
-    { text: "Braü merlu!", speak: "Bràu mèrlu!" },
-    { text: "Merlu pick!", speak: "Mèrlu pic!" },
-    { text: "Te fol o fürb!", speak: "Te fòl o fürb?" },
-    { text: "Brau piciu!", speak: "Bràu pìciu!" },
-    { text: "Taspüsi!", speak: "Taspüsi!" },
-    { text: "Il piciu a ciula e la merda a spüsa!", speak: "Il pìciu a ciùla, e la mèrda a spüsa!" }
+    { text: "Diu faus!", speak: "Diu faus!" },
+    { text: "Fòl!", speak: "Fòl!" },
+    { text: "Parlu pi nen!", speak: "Parlu pi nen!" },
+    { text: "Boia faus!", speak: "Boia faus!" },
+    { text: "Brau merlu!", speak: "Brau merlu!" },
+    { text: "Merlu pic!", speak: "Merlu pic!" },
+    { text: "Te fol o furb?", speak: "Te fol o furb?" },
+    { text: "Brau piciu!", speak: "Brau piciu!" },
+    { text: "Taspusi!", speak: "Taspusi!" },
+    { text: "Il piciu a ciula e la merda a spusa!", speak: "Il piciu a ciula, e la merda a spusa!" }
   ];
 
-  const GAMEOVER_PHRASE = { text: "Ma cot fas?!", speak: "Ma còt fas?!" };
+  const GAMEOVER_PHRASE = { text: "Ma cot fas?!", speak: "Ma cot fas?!" };
 
   const SHAPES = [
     [[1]],
@@ -496,6 +500,7 @@
   let audioCtx = null;
   let activeUtterances = [];
   let lastPhraseIdx = -1;
+  let speechTimer = null;
 
   // Drag state
   let dragging = null;
@@ -573,10 +578,26 @@
     const voices = window.speechSynthesis.getVoices();
     if (!voices || !voices.length) return null;
     return (
-      voices.find(v => v.lang.toLowerCase().startsWith('it') && /alice|luca|federica|paola|google/i.test(v.name)) ||
+      voices.find(v => v.lang.toLowerCase().startsWith('it') && /alice|luca|federica|paola|elsa|cosimo|google italiano/i.test(v.name)) ||
       voices.find(v => v.lang.toLowerCase().startsWith('it')) ||
       voices[0]
     );
+  }
+
+  function smoothSpeechText(str) {
+    // Normalizza caratteri per una lettura fluida e senza inceppamenti su iOS/Android/Desktop
+    return str
+      .replace(/à/gi, 'a')
+      .replace(/è/gi, 'e')
+      .replace(/é/gi, 'e')
+      .replace(/ì/gi, 'i')
+      .replace(/ò/gi, 'o')
+      .replace(/ù/gi, 'u')
+      .replace(/ü/gi, 'u')
+      .replace(/!/g, '. ')
+      .replace(/\?/g, '? ')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function speakPhrase(phraseObj, showVisual = true) {
@@ -590,25 +611,27 @@
 
     if ('speechSynthesis' in window) {
       try {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-        }
-        const utter = new SpeechSynthesisUtterance(phraseObj.speak);
-        utter.lang = 'it-IT';
-        const voice = getItalianVoice();
-        if (voice) utter.voice = voice;
-        utter.rate = 0.96;
-        utter.pitch = 1.05;
-        utter.volume = 1.0;
+        window.speechSynthesis.cancel();
+        if (speechTimer) clearTimeout(speechTimer);
 
-        activeUtterances.push(utter);
-        utter.onend = () => {
-          activeUtterances = activeUtterances.filter(u => u !== utter);
-        };
-        utter.onerror = () => {
-          activeUtterances = activeUtterances.filter(u => u !== utter);
-        };
-        window.speechSynthesis.speak(utter);
+        speechTimer = setTimeout(() => {
+          const utter = new SpeechSynthesisUtterance(smoothSpeechText(phraseObj.speak));
+          utter.lang = 'it-IT';
+          const voice = getItalianVoice();
+          if (voice) utter.voice = voice;
+          utter.rate = 1.02;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          activeUtterances.push(utter);
+          utter.onend = () => {
+            activeUtterances = activeUtterances.filter(u => u !== utter);
+          };
+          utter.onerror = () => {
+            activeUtterances = activeUtterances.filter(u => u !== utter);
+          };
+          window.speechSynthesis.speak(utter);
+        }, 45);
       } catch (e) {}
     }
   }
@@ -620,7 +643,7 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
     }
-    speakPhrase({ text: "Anduma! Boia faus!", speak: "Andùma! Boia fàus!" }, true);
+    speakPhrase({ text: "Anduma! Boia faus!", speak: "Anduma! Boia faus!" }, true);
   }
 
   if ('speechSynthesis' in window) {
@@ -632,7 +655,7 @@
   window.addEventListener('load', () => {
     setTimeout(() => {
       try {
-        speakPhrase({ text: "Boia faus!", speak: "Boia fàus!" }, false);
+        speakPhrase({ text: "Boia faus!", speak: "Boia faus!" }, false);
       } catch (e) {}
     }, 300);
   });
